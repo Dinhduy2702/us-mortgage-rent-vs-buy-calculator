@@ -186,6 +186,52 @@
       : `Putting ${downPct.toFixed(0)}% down eliminates PMI completely, saving you thousands in non-equity fees.`;
     $("mgInsightBox").innerHTML = `<strong>2026 HomeMath Verdict:</strong> Under the lender 28% front-end rule, this ${fmtUSD(totalMoInit)}/mo payment fits a household gross income of <strong>${fmtUSD(safeIncome28)}/yr</strong>. ${pmiNote}`;
 
+    // Down Payment & PMI Elimination Comparison (Current vs 15% vs 20% No-PMI)
+    const scenBox = $("mgScenBox");
+    if (scenBox) {
+      const evalDown = (dp) => {
+        const l = Math.max(0, price * (1 - dp / 100));
+        const pi = calcMonthlyPI(l, rate, term);
+        const pmi = dp < 20 ? (l * (pmiPct / 100)) / 12 : 0;
+        return { dp, mo: pi + propTaxMo + insMo + hoaMo + pmi, pmi };
+      };
+      const curS = { label: `Current (${downPct.toFixed(0)}% Down)`, dp: downPct, mo: totalMoInit, pmi: initPmiMo, isBase: true };
+      const s15 = { label: "15% Down Payment", ...evalDown(15), isBase: false };
+      const s20 = { label: "20% Down (Eliminates PMI)", ...evalDown(20), isBase: false };
+      const list = [curS, s15, s20];
+      const maxMo = Math.max(1, ...list.map((x) => x.mo));
+      scenBox.innerHTML = `
+        <div class="scen-head">
+          <strong>Down Payment &amp; PMI Comparison: How Much Less Per Month?</strong>
+          <span class="scen-sub">Compare your current ${downPct.toFixed(0)}% down payment against 15% and 20% (0% PMI) on a ${fmtUSD(price)} home.</span>
+        </div>
+        <div class="scen-rows">
+          ${list.map((s) => {
+            const diffMo = !s.isBase ? Math.round(totalMoInit - s.mo) : 0;
+            const pct = Math.max(10, Math.min(100, (s.mo / maxMo) * 100));
+            const badge = !s.isBase && diffMo > 0 ? `<span class="scen-save">-${fmtUSD(diffMo)}/mo</span>` : (s.dp >= 20 && !s.isBase ? `<span class="scen-save">$0 PMI</span>` : "");
+            const btn = !s.isBase ? `<button type="button" class="scen-apply" data-apply-down="${s.dp}">Use ${s.dp}% Down</button>` : `<span class="scen-tag">Active</span>`;
+            return `
+              <div class="scen-row">
+                <div class="scen-row-top">
+                  <span><strong>${s.label}</strong> (${fmtUSD(price * s.dp / 100)} down)</span>
+                  <span class="tabular scen-meta">${fmtUSD(s.mo)}/mo ${badge} ${btn}</span>
+                </div>
+                <div class="cbar-track"><div class="cbar-fill" style="width:${pct.toFixed(1)}%; background:${s.isBase ? "var(--accent-navy, #1e3a8a)" : "var(--accent-emerald, #0f766e)"};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      scenBox.querySelectorAll("[data-apply-down]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("mgDownPct").value = btn.dataset.applyDown;
+          computeMortgage();
+          showToast(`Updated down payment to ${btn.dataset.applyDown}%`);
+        });
+      });
+    }
+
     // Table
     lastMgRows = yearly.map((y) => [
       `Year ${y.yr}`, fmtUSD(y.prin), fmtUSD(y.int), fmtUSD(y.pmi), fmtUSD(y.bal), y.ltv.toFixed(1) + "%"

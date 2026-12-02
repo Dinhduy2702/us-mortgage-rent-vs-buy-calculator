@@ -23,7 +23,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-12-02",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -34,6 +34,46 @@
     "name": "US SmartMoney Hub",
     "url": "https://dinhduy2702.github.io/us-finance-toolkit-hub/"
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When does Private Mortgage Insurance (PMI) automatically drop off under federal law?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the federal Homeowners Protection Act (HPA), you can request PMI cancellation in writing once your mortgage balance reaches 80% Loan-to-Value (LTV) of the original purchase price, and lenders must automatically terminate PMI at 78% LTV if payments are current."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in a true all-in 2026 monthly mortgage payment (PITI + PMI + HOA)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A true monthly housing payment includes Principal and Interest (P&I), 1/12th of annual state and county Property Taxes, Homeowners Insurance, HOA dues if applicable, and Private Mortgage Insurance (PMI) whenever your down payment is below 20% on a conventional loan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much household income is recommended for a $435,000 home under the 28% rule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the standard 28% front-end lender guideline, total monthly housing costs (PITI + PMI + HOA) should not exceed 28% of gross monthly income. For a $3,500/month all-in mortgage payment, that corresponds to roughly $150,000 in gross annual household income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does renting and investing beat buying a home in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Renting plus investing your down payment, 3% buyer closing costs, and monthly cash-flow savings into diversified index funds often outperforms buying over short 3-to-7-year horizons, especially in high price-to-rent markets or when mortgage rates exceed 6%."
+      }
+    }
+  ]
 }
   </script>
   <link rel="canonical" href="https://dinhduy2702.github.io/us-mortgage-rent-vs-buy-calculator/">
@@ -210,6 +250,7 @@
           </div>
 
           <div class="insight-box" id="mgInsightBox"></div>
+          <div class="scenario-box" id="mgScenBox"></div>
           <div class="result-cta-card" data-result-cta="mortgage"></div>
         </div>
       </div>
@@ -463,6 +504,84 @@
             </thead>
             <tbody id="rfTableBody"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEO QUICK ANSWER, 2026 MORTGAGE BENCHMARK TABLE & FAQ -->
+    <section class="geo-reference-section" aria-label="2026 US mortgage benchmarks and FAQ">
+      <div class="card geo-answer-card">
+        <span class="offer-badge">2026 Quick Answer</span>
+        <h2 class="card-heading" style="margin-top:0.35rem;">2026 US Mortgage Payment, PMI Auto-Drop &amp; 28% Rule at a Glance</h2>
+        <p class="geo-answer-text">
+          At <strong>6.5% APR</strong> on a 30-year fixed loan, every <strong>$100,000</strong> borrowed costs <strong>$632/month</strong> in Principal &amp; Interest before property taxes, insurance, and HOA. Putting <strong>20% down</strong> eliminates PMI immediately; under the federal Homeowners Protection Act (HPA), PMI can be removed at <strong>80% LTV</strong> and auto-terminates at <strong>78% LTV</strong>.
+        </p>
+      </div>
+
+      <div class="card geo-table-card">
+        <div class="table-header-row">
+          <div>
+            <h2 class="card-heading">2026 US Mortgage P&amp;I Benchmarks (6.5% APR · 20% Down, $0 PMI)</h2>
+            <p class="card-sub" style="margin-bottom:0;">Principal &amp; Interest comparison before local property taxes, homeowners insurance, and HOA dues.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="snapshot-table geo-num-table" aria-label="2026 US mortgage payment benchmarks">
+            <thead>
+              <tr>
+                <th>Home Price (20% Down / 80% Loan)</th>
+                <th class="num">Loan Amount</th>
+                <th class="num">30-Yr Fixed P&amp;I (6.5%)</th>
+                <th class="num">15-Yr Fixed P&amp;I (5.9%)</th>
+                <th class="num">15-Yr Interest Saved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$400,000 Home ($80k Down)</td>
+                <td class="num tabular">$320,000</td>
+                <td class="num tabular">$2,023 / mo</td>
+                <td class="num tabular">$2,683 / mo</td>
+                <td class="num tabular">$245,090</td>
+              </tr>
+              <tr>
+                <td>$500,000 Home ($100k Down)</td>
+                <td class="num tabular">$400,000</td>
+                <td class="num tabular">$2,528 / mo</td>
+                <td class="num tabular">$3,354 / mo</td>
+                <td class="num tabular">$306,363</td>
+              </tr>
+              <tr>
+                <td>$650,000 Home ($130k Down)</td>
+                <td class="num tabular">$520,000</td>
+                <td class="num tabular">$3,287 / mo</td>
+                <td class="num tabular">$4,360 / mo</td>
+                <td class="num tabular">$398,272</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card geo-faq-card">
+        <h2 class="card-heading">Frequently Asked Questions (2026 Mortgage, PMI &amp; Rent vs. Buy)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>When does Private Mortgage Insurance (PMI) automatically drop off under federal law?</summary>
+            <p>Under the federal Homeowners Protection Act (HPA), you can request PMI cancellation in writing once your mortgage balance reaches 80% Loan-to-Value (LTV) of the original purchase price, and lenders must automatically terminate PMI at 78% LTV if payments are current.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is included in a true all-in 2026 monthly mortgage payment (PITI + PMI + HOA)?</summary>
+            <p>A true monthly housing payment includes Principal and Interest (P&amp;I), 1/12th of annual state and county Property Taxes, Homeowners Insurance, HOA dues if applicable, and Private Mortgage Insurance (PMI) whenever your down payment is below 20% on a conventional loan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much household income is recommended for a $435,000 home under the 28% rule?</summary>
+            <p>Under the standard 28% front-end lender guideline, total monthly housing costs (PITI + PMI + HOA) should not exceed 28% of gross monthly income. For a $3,500/month all-in mortgage payment, that corresponds to roughly $150,000 in gross annual household income.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When does renting and investing beat buying a home in 2026?</summary>
+            <p>Renting plus investing your down payment, 3% buyer closing costs, and monthly cash-flow savings into diversified index funds often outperforms buying over short 3-to-7-year horizons, especially in high price-to-rent markets or when mortgage rates exceed 6%.</p>
+          </details>
         </div>
       </div>
     </section>
